@@ -1,0 +1,28 @@
+version: 2
+
+sources:
+  - name: portfolio
+    schema: portfolio
+    tables:
+      - name: repo_events
+        columns:
+          - name: full_name
+            tests: [not_null]
+
+models:
+  - name: stg_repo_events
+    columns:
+      - name: full_name
+        tests: [not_null]
+      - name: language
+        tests: [not_null]
+  - name: agg_repos_by_language
+    columns:
+      - name: language
+        tests: [not_null]
+      - name: repos
+        tests: [not_null]
+  - name: agg_repo_activity
+    columns:
+      - name: repos_pushed
+        tests: [not_null]

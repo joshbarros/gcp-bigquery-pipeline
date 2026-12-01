@@ -1,0 +1,13 @@
+name: 'gcp_bigquery_pipeline'
+version: '1.0.0'
+config-version: 2
+profile: 'gcp_bigquery_pipeline'
+
+model-paths: ['models']
+
+models:
+  gcp_bigquery_pipeline:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

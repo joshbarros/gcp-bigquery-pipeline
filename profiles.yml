@@ -1,0 +1,12 @@
+gcp_bigquery_pipeline:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT', 'free-credits-461021') }}"
+      dataset: "{{ env_var('BQ_DATASET', 'portfolio') }}"
+      location: US
+      threads: 4
+      priority: interactive
+      job_execution_timeout_seconds: 300
